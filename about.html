@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre mí — Miguel Romero</title>
+    <meta
+      name="description"
+      content="Perfil, formación, áreas técnicas, servicios y contacto de Miguel Romero, estudiante de Redes y Telecomunicaciones en ESPE Latacunga."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="author" content="Miguel Ángel Romero Córdova" />
+    <meta property="og:title" content="Sobre mí — Miguel Romero" />
+    <meta
+      property="og:description"
+      content="Estudiante de Redes y Telecomunicaciones con un laboratorio propio de infraestructura."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="about">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="topbar">
+      <div class="shell nav">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">MR</span>
+          <span class="brand-name">Miguel Romero</span>
+        </a>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a class="nav-link" href="index.html">Proyectos</a>
+          <a class="nav-link" href="about.html" aria-current="page">Sobre mí</a>
+          <a
+            class="nav-cta"
+            href="https://wa.me/593962986631"
+            target="_blank"
+            rel="noopener"
+          >
+            Contacto
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="shell">
+      <div class="page-head about-head">
+        <img
+          class="page-avatar"
+          src="assets/perfil-miguel.jpg"
+          alt="Retrato de Miguel Romero"
+          width="900"
+          height="900"
+          data-reveal
+        />
+        <p class="eyebrow" data-reveal style="--delay: 40ms">Sobre mí</p>
+        <h1 data-reveal style="--delay: 80ms">
+          Aprendo construyendo infraestructura real
+        </h1>
+        <p class="lede" data-reveal style="--delay: 120ms">
+          Estudiante de Redes y Telecomunicaciones en ESPE Latacunga, con un
+          laboratorio propio donde llevo la teoría a implementaciones concretas:
+          redes segmentadas, servidores Linux, virtualización y servicios en
+          contenedores.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-label">Perfil</div>
+        <div class="about-body" data-reveal>
+          <p>
+            Soy Miguel Ángel Romero Córdova, estudiante de Tecnología Superior
+            en Redes y Telecomunicaciones en la Universidad de las Fuerzas
+            Armadas ESPE, sede Latacunga. Mi formación combina redes,
+            telecomunicaciones, sistemas operativos, bases de datos y desarrollo
+            de software.
+          </p>
+          <p>
+            Paralelamente mantengo un HomeLab donde llevo estos conocimientos a
+            escenarios prácticos: configuro la red, administro servidores,
+            despliego servicios con Docker y documento lo que funciona y lo que
+            no. Es mi principal fuente de experiencia mientras completo la
+            carrera.
+          </p>
+          <p>
+            Me interesa trabajar en redes, infraestructura y soporte técnico, y
+            seguir creciendo con automatización y administración de sistemas.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-label">Formación</div>
+        <div class="about-body" data-reveal>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-date">En curso</span>
+              <div>
+                <h3 class="timeline-role">
+                  Tecnología Superior en Redes y Telecomunicaciones
+                </h3>
+                <p class="timeline-org">
+                  Universidad de las Fuerzas Armadas ESPE · Sede Latacunga
+                </p>
+                <p class="timeline-note">
+                  Tercer semestre. Graduación estimada: finales de 2027.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="subtle-note">
+            Actualmente en formación. Los proyectos de este portafolio
+            corresponden a mi laboratorio personal y a trabajos académicos.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-label">Áreas de trabajo</div>
+        <div class="about-body about-body--wide" data-reveal>
+          <div class="area-list">
+            <div class="area-item">
+              <h3>Redes e infraestructura</h3>
+              <p>
+                Diseño, configuración y diagnóstico de redes IP, VLAN, NAT,
+                routing, VPN y servicios de red.
+              </p>
+            </div>
+            <div class="area-item">
+              <h3>Routing y conectividad</h3>
+              <p>
+                Prácticas con MikroTik: enrutamiento, segmentación, políticas de
+                tráfico y recuperación ante fallos.
+              </p>
+            </div>
+            <div class="area-item">
+              <h3>Sistemas y virtualización</h3>
+              <p>
+                Administración de Linux, Proxmox VE, máquinas virtuales,
+                contenedores y servicios de infraestructura.
+              </p>
+            </div>
+            <div class="area-item">
+              <h3>Docker y servicios</h3>
+              <p>
+                Despliegue reproducible de aplicaciones, bases de datos y
+                herramientas mediante contenedores.
+              </p>
+            </div>
+            <div class="area-item">
+              <h3>Telecomunicaciones</h3>
+              <p>
+                Fundamentos de transmisión, modulación, multiplexación y
+                análisis de sistemas de comunicación.
+              </p>
+            </div>
+            <div class="area-item">
+              <h3>Desarrollo y automatización</h3>
+              <p>
+                Aplicaciones y herramientas orientadas a necesidades concretas
+                de infraestructura y administración.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-label">Tecnologías</div>
+        <div class="about-body about-body--wide" data-reveal>
+          <div class="tech-group">
+            <span class="tech-label">Redes</span>
+            <ul class="chips">
+              <li class="chip">MikroTik RouterOS 7</li>
+              <li class="chip">TCP/IP</li>
+              <li class="chip">IPv4</li>
+              <li class="chip">DHCP</li>
+              <li class="chip">DNS</li>
+              <li class="chip">NAT</li>
+              <li class="chip">Firewall</li>
+              <li class="chip">WireGuard</li>
+              <li class="chip">GNS3</li>
+              <li class="chip">EVE-NG</li>
+              <li class="chip">Cisco Packet Tracer</li>
+            </ul>
+          </div>
+          <div class="tech-group">
+            <span class="tech-label">Sistemas</span>
+            <ul class="chips">
+              <li class="chip">Debian 13</li>
+              <li class="chip">Ubuntu Server</li>
+              <li class="chip">Proxmox VE</li>
+              <li class="chip">Docker</li>
+              <li class="chip">Docker Compose</li>
+              <li class="chip">OpenMediaVault 8</li>
+              <li class="chip">Samba</li>
+              <li class="chip">Zabbix</li>
+            </ul>
+          </div>
+          <div class="tech-group">
+            <span class="tech-label">Desarrollo</span>
+            <ul class="chips">
+              <li class="chip">Visual Basic .NET</li>
+              <li class="chip">C#</li>
+              <li class="chip">Flutter</li>
+              <li class="chip">Dart</li>
+            </ul>
+          </div>
+          <div class="tech-group">
+            <span class="tech-label">Datos</span>
+            <ul class="chips">
+              <li class="chip">MySQL 8</li>
+              <li class="chip">SQLite</li>
+              <li class="chip">Firebase</li>
+              <li class="chip">Firestore</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-label">Servicios</div>
+        <div class="about-body about-body--wide" data-reveal>
+          <div class="service-grid">
+            <div class="service-item"><span>01</span>Configuración de redes</div>
+            <div class="service-item"><span>02</span>Administración de servidores</div>
+            <div class="service-item"><span>03</span>Implementación de servicios Docker</div>
+            <div class="service-item"><span>04</span>Soporte de infraestructura</div>
+            <div class="service-item"><span>05</span>Desarrollo de aplicaciones</div>
+            <div class="service-item"><span>06</span>Administración de bases de datos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-label">Contacto</div>
+        <div class="about-body" data-reveal>
+          <p>
+            ¿Tienes un proyecto, una práctica o una pregunta? Escríbeme por
+            correo o por LinkedIn y te respondo en cuanto pueda.
+          </p>
+          <ul class="contact-list">
+            <li>
+              <span>Email</span>
+              <a href="mailto:miguelromcor60@gmail.com">miguelromcor60@gmail.com</a>
+            </li>
+            <li>
+              <span>WhatsApp</span>
+              <a
+                href="https://wa.me/593962986631"
+                target="_blank"
+                rel="noopener"
+                >+593 96 298 6631</a
+              >
+            </li>
+            <li>
+              <span>LinkedIn</span>
+              <a
+                href="https://www.linkedin.com/in/miguel-romero-2006ec/"
+                target="_blank"
+                rel="noopener"
+                >miguel-romero-2006ec</a
+              >
+            </li>
+            <li>
+              <span>GitHub</span>
+              <a
+                href="https://github.com/miguelproxx24"
+                target="_blank"
+                rel="noopener"
+                >miguelproxx24</a
+              >
+            </li>
+            <li>
+              <span>Instagram</span>
+              <a
+                href="https://www.instagram.com/miguel.dev_2006/"
+                target="_blank"
+                rel="noopener"
+                >@miguel.dev_2006</a
+              >
+            </li>
+            <li>
+              <span>Ubicación</span>
+              <em>Latacunga, Cotopaxi, Ecuador</em>
+            </li>
+          </ul>
+          <div class="actions" style="justify-content: flex-start; margin-top: 26px">
+            <a class="btn btn-dark" href="assets/CV_Miguel_Romero_2026.pdf" download>
+              Descargar CV
+            </a>
+            <a
+              class="btn btn-light"
+              href="https://wa.me/593962986631"
+              target="_blank"
+              rel="noopener"
+            >
+              WhatsApp
+            </a>
+            <a class="btn btn-light" href="index.html">Ver proyectos</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <span>© <span data-year>2026</span> Miguel Romero · Latacunga, Ecuador</span>
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+          <a href="index.html">Proyectos</a>
+          <a href="about.html">Sobre mí</a>
+          <a
+            href="https://wa.me/593962986631"
+            target="_blank"
+            rel="noopener"
+            >WhatsApp</a
+          >
+          <a
+            href="https://github.com/miguelproxx24"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/miguel-romero-2006ec/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

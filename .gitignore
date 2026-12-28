@@ -1,0 +1,40 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+desktop.ini
+ehthumbs.db
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.code-workspace
+
+# Variables de entorno y credenciales
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.csr
+secrets.*
+credentials.*
+
+# Dependencias, caché y artefactos de build (por si se añaden en el futuro)
+node_modules/
+.venv/
+venv/
+__pycache__/
+dist/
+build/
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.bak
