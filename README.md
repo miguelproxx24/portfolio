@@ -1,228 +1,52 @@
-<div align="center">
+# Miguel Romero · The Network Nerd
 
-# Miguel Romero — Portafolio Personal
+Propuesta privada de rediseño para www.miguelromero.site · 30 de diciembre de 2026
 
-### Redes, infraestructura, virtualización y desarrollo
+## Recorrido
 
-**Estudiante de Tecnología Superior en Redes y Telecomunicaciones · Network & Infrastructure Enthusiast**
+Abra `site/index.html` en Chrome para navegar. No hace falta instalar nada. La carpeta `capturas` incluye la galería `index.html`, las seis páginas, dos estados de error y las portadas en tres tamaños. La vista independiente `Miguel-Romero.html` sirve para revisión local y emplea enlaces internos con almohadilla. Las páginas que se alojarían en el dominio son las de `site/`.
 
-[![Sitio Web Oficial](https://img.shields.io/badge/Sitio_Web-miguelromero.site-111111?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.miguelromero.site/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-miguel--romero--2006ec-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/miguel-romero-2006ec/)
-[![GitHub](https://img.shields.io/badge/GitHub-miguelproxx24-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/miguelproxx24)
-[![Instagram](https://img.shields.io/badge/Instagram-%40miguel.dev__2006-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/miguel.dev_2006/)
+## Diseño y contenido
 
-<p>
-  <a href="https://www.miguelromero.site/"><strong>Ver portafolio en vivo →</strong></a>
-  ·
-  <a href="#capturas-de-pantalla">Capturas</a>
-  ·
-  <a href="#tecnologías">Tecnologías</a>
-  ·
-  <a href="#ejecución-local">Ejecución local</a>
-  ·
-  <a href="#contacto">Contacto</a>
-</p>
+El sitio original concentraba el título, la formación y dos párrafos de presentación en una columna estrecha antes de llegar a los proyectos. La nueva portada mantiene los tonos neutros y el verde del sitio original. El retrato se integra mediante degradados CSS. El nombre, el trabajo en redes y los dos accesos principales ocupan la primera pantalla. La biografía completa se encuentra debajo de la galería. El retrato anterior permanece en Sobre mí.
 
-</div>
+La galería muestra estado, año y tecnologías con dos columnas en escritorio y una en teléfonos. Cada ficha conserva la fotografía, el resumen, los datos técnicos, las secciones y el recorrido circular. Sobre mí incluye la formación, seis áreas, 27 tecnologías, seis servicios y los canales de contacto. No se añadieron credenciales ni métricas de experiencia.
 
----
+## Arquitectura
 
-## Presentación
+| Archivo o carpeta | Función |
+| --- | --- |
+| `src/data.mjs` | Datos de contacto y proyectos a partir de la versión de GitHub. |
+| `src/components.mjs` | Cabecera, pie, tarjetas e iconos SVG compartidos. |
+| `src/home.mjs`, `src/about.html`, `src/project.mjs` | Portada, perfil y plantilla de fichas. |
+| `src/schema.json` | Datos estructurados de persona y sitio web. |
+| `build.mjs` | Genera las páginas, metadatos, mapa XML y compatibilidad de rutas. |
+| `site/css/` | Estilos globales y una hoja específica por tipo de página. Se editan directamente. |
+| `site/assets/` | CV, imágenes, icono y tipografía DM Sans con su licencia OFL. |
+| `site/menu.js` | Menú móvil, teclado, año y estado de navegación. |
+| `site/legacy.js` | Resuelve el parámetro p únicamente para proyectos conocidos. |
+| `site/_headers` | Política de contenido, permisos, referencias y caché para archivos estáticos. |
+| `verify.mjs`, `qa.cjs` | Comprobaciones de estructura, recursos, contenido y recorridos en Chrome. |
 
-¡Hola! Soy **Miguel Ángel Romero Córdova**, estudiante de Tecnología Superior en Redes y Telecomunicaciones en la **Universidad de las Fuerzas Armadas ESPE, sede Latacunga** (Ecuador).
+El HTML completo se genera antes de servir las páginas. El servidor no ejecuta Node.js. Las seis páginas y el CV son accesibles sin JavaScript. Los enlaces antiguos `proyecto.html?p=...` usan JavaScript para abrir la ficha y ofrecen enlaces directos si está deshabilitado. Las imágenes diferidas en la galería, el retrato WebP en alta prioridad y la fuente local evitan solicitudes a terceros al entrar. La interfaz incluye enlace para saltar al contenido, foco visible, control por teclado y reducción de movimiento.
 
-Este repositorio contiene el código fuente de mi portafolio personal ([www.miguelromero.site](https://www.miguelromero.site/)), un sitio estático minimalista donde presento mi perfil, mi formación y los proyectos prácticos que construyo en mi laboratorio propio y en mi carrera: networking con MikroTik, virtualización en Proxmox VE, servidores Linux, contenedores Docker, almacenamiento NAS, monitorización con Zabbix y desarrollo de software.
+## Edición local
 
-> **Nota sobre alojamiento:** Mi página web funciona en un servidor externo e independiente. Este repositorio se utiliza exclusivamente para publicar y documentar el código fuente del proyecto.
+Con Node.js 20.11 o posterior, desde la carpeta extraída, ejecute `node build.mjs` y después `node verify.mjs`. No hay dependencias de compilación. Guarde copias antes de editar. El generador sobrescribe los HTML de site, legacy.js y sitemap.xml. Revise también el HTML de perfil y el esquema de persona al modificar contactos.
 
----
+Para repetir las capturas se requiere Google Chrome y el paquete de desarrollo Playwright disponible para Node. Ejecute `node qa.cjs`. La prueba sirve los archivos desde disco dentro del navegador mediante rutas interceptadas y aplica la política de contenido prevista. No envía formularios ni abre servicios externos.
 
-## Características y funcionalidades
+## Resultados y alcance
 
-- **Diseño minimalista y editorial:** Una columna central legible (`max-width: 680px`), paleta monocromática de alto contraste, tipografía **DM Sans** y amplio espacio en blanco.
-- **100 % estático y sin dependencias de compilación:** Construido únicamente con HTML5, CSS3 y JavaScript puro (ES6+), sin frameworks pesados ni paso de build.
-- **Catálogo dinámico de proyectos:** Todos los proyectos y metadatos del sitio se gestionan de forma centralizada desde `js/data.js`, facilitando añadir o editar entradas sin duplicar HTML.
-- **Páginas de detalle por proyecto:** Plantilla dinámica `proyecto.html?p=<slug>` con ficha técnica, secciones de contexto, listas, citas, estado del proyecto y navegación al siguiente proyecto.
-- **Etiquetas de estado claras:** Distinción visual entre proyectos **Implementados** en laboratorio y proyectos académicos **En desarrollo**.
-- **Animaciones suaves y accesibles:** Revelado progresivo al hacer scroll con `IntersectionObserver`, respetando `prefers-reduced-motion` y degradando limpiamente cuando JavaScript está desactivado.
-- **Totalmente responsivo y accesible:** Enlace de salto al contenido (`skip-link`), `aria-current`, `focus-visible`, cabecera sticky translúcida y adaptación para escritorio, tablet y móvil.
-- **CV descargable y contacto directo:** Acceso inmediato a mi hoja de vida actualizada (`CV_Miguel_Romero_2026.pdf`), correo electrónico, WhatsApp y redes profesionales.
+- Se revisaron en el navegador la página inicial, Sobre mí y las cuatro fichas de producción. El código de la rama main tiene cambios respecto de la copia en Descargas. Se usaron los contenidos de main y los seis recursos locales que coinciden con GitHub.
+- La foto principal procede de la copia local retrato-profesional.webp de MR-Portfolio-V2. Se cotejó visualmente con el adjunto de 1198 × 1599. Se conservó sin retocar.
+- El contraste con los originales comprobó 214 elementos de contenido, 169 referencias locales, 40 fragmentos y diez apariciones de imágenes en ocho documentos. El verificador incluido repite 211 comprobaciones de contenido desde las plantillas sin necesitar el repositorio original.
+- Pruebas de Chrome con anchos de 320, 390, 720, 768, 820, 1024, 1280 y 1440 px. Incluyen desbordamiento horizontal, descodificación de imágenes, tipografía, errores de consola, menú y navegación. En 390 y 1440 también se probaron el recorrido por las fichas, el retorno, la descarga del PDF y los cuatro enlaces anteriores.
+- Los perfiles y el destino de WhatsApp se abrieron en navegador. Se revisó la dirección de correo sin enviar mensajes. Véase `external.md`.
+- Las pruebas representan ventanas simuladas en Chrome. Quedan fuera las pruebas en dispositivos físicos, otros motores de navegador y la configuración efectiva del servidor de producción.
 
----
+## Cloudflare y revisión previa a publicar
 
-## Proyectos destacados
+El directorio previsto para servir es `site`. Si el proyecto en Cloudflare usa una compilación, el comando es `node build.mjs`. Si se cargan directamente los archivos estáticos, la carpeta ya está generada. El dominio canónico se mantiene en https://www.miguelromero.site/ y las direcciones canónicas usan rutas sin extensión. El mapa contiene las seis vistas públicas. Las páginas de error y de compatibilidad llevan noindex.
 
-| Proyecto | Estado | Enfoque principal |
-| --- | :---: | --- |
-| **Homelab Infrastructure** | `Implementado` | Proxmox VE, Debian, Docker Compose, OpenMediaVault 8 y Samba |
-| **Network Infrastructure Lab** | `Implementado` | MikroTik RouterOS 7, VLANs, routing, switching, DHCP/DNS/NAT, Firewall y WireGuard |
-| **Network & Server Monitoring** | `Implementado` | Zabbix Server, agentes, SNMP, triggers, severidades y dashboards |
-| **Software Development** | `En desarrollo` | NovaStay (VB.NET / Windows Forms / MySQL), C#, Flutter, Dart y Firebase |
-
----
-
-## Tecnologías
-
-### Desarrollo del sitio web
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111111)
-![Google Fonts](https://img.shields.io/badge/DM_Sans-4285F4?style=flat-square&logo=googlefonts&logoColor=white)
-![SVG](https://img.shields.io/badge/SVG-FFB13B?style=flat-square&logo=svg&logoColor=111111)
-
-### Stack de infraestructura, redes y desarrollo presentado
-
-**Redes y conectividad**
-
-![MikroTik](https://img.shields.io/badge/MikroTik_RouterOS_7-293239?style=flat-square&logo=mikrotik&logoColor=white)
-![WireGuard](https://img.shields.io/badge/WireGuard-88171A?style=flat-square&logo=wireguard&logoColor=white)
-![Cisco Packet Tracer](https://img.shields.io/badge/Cisco_Packet_Tracer-1BA0D7?style=flat-square&logo=cisco&logoColor=white)
-![GNS3](https://img.shields.io/badge/GNS3-1B75BC?style=flat-square&logo=gnubash&logoColor=white)
-![EVE-NG](https://img.shields.io/badge/EVE--NG-333333?style=flat-square&logo=linux&logoColor=white)
-
-**Sistemas, virtualización y monitorización**
-
-![Debian](https://img.shields.io/badge/Debian_13-A81D33?style=flat-square&logo=debian&logoColor=white)
-![Ubuntu Server](https://img.shields.io/badge/Ubuntu_Server-E95420?style=flat-square&logo=ubuntu&logoColor=white)
-![Proxmox VE](https://img.shields.io/badge/Proxmox_VE-E57000?style=flat-square&logo=proxmox&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Docker Compose](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Zabbix](https://img.shields.io/badge/Zabbix-D40000?style=flat-square&logo=zabbix&logoColor=white)
-![OpenMediaVault](https://img.shields.io/badge/OpenMediaVault_8-56A8D5?style=flat-square&logo=linux&logoColor=white)
-
-**Desarrollo y bases de datos**
-
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![VB.NET](https://img.shields.io/badge/VB.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL_8-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=111111)
-
----
-
-## Capturas de pantalla
-
-### Portada (escritorio)
-
-![Portada del portafolio en escritorio](docs/screenshots/desktop-home.png)
-
-### Proyectos destacados
-
-<p align="center">
-  <img src="docs/screenshots/desktop-projects.png" alt="Sección de proyectos y tarjeta Homelab Infrastructure" width="49%" />
-  <img src="docs/screenshots/desktop-projects-grid.png" alt="Proyectos de laboratorio de redes y monitorización Zabbix" width="49%" />
-</p>
-
-### Página "Sobre mí" y versión móvil
-
-<p align="center">
-  <img src="docs/screenshots/desktop-about.png" alt="Página Sobre mí en escritorio" width="66%" />
-  <img src="docs/screenshots/mobile-home.png" alt="Portada del portafolio en móvil" width="28%" />
-</p>
-
----
-
-## Estructura del proyecto
-
-```text
-portfolio/
-├── index.html                        # Portada: hero, galería de proyectos y contacto
-├── about.html                        # Sobre mí: perfil, formación, áreas, stack y servicios
-├── proyecto.html                     # Plantilla dinámica de detalle (?p=<slug>)
-├── css/
-│   └── styles.css                    # Sistema visual, tokens CSS, animaciones y responsive
-├── js/
-│   ├── data.js                       # Datos del sitio y catálogo editable de proyectos
-│   └── main.js                       # Renderizado dinámico, IntersectionObserver y navegación
-├── assets/
-│   ├── favicon.svg                   # Favicon vectorial con monograma "MR"
-│   ├── perfil-miguel.jpg             # Retrato para avatar principal y "Sobre mí"
-│   ├── homelab.jpg                   # Imagen del proyecto Homelab Infrastructure
-│   ├── network-lab.jpg               # Imagen del proyecto Network Infrastructure Lab
-│   ├── monitoring.jpg                # Imagen del proyecto Network & Server Monitoring
-│   ├── software.jpg                  # Imagen del proyecto Software Development
-│   └── CV_Miguel_Romero_2026.pdf     # Hoja de vida descargable
-├── docs/
-│   └── screenshots/                  # Capturas de pantalla del sitio publicadas en este README
-├── .project/                         # Documentación de especificación, arquitectura y verificación
-├── .editorconfig                     # Convenciones de formato multiplataforma
-├── .gitattributes                    # Normalización de finales de línea y binarios
-├── .gitignore                        # Exclusiones de archivos temporales, IDEs y credenciales
-└── README.md                         # Documentación principal del repositorio
-```
-
----
-
-## Ejecución local
-
-Al ser un sitio estático puro, **no requiere instalación de paquetes, compilación ni variables de entorno** (por eso no se incluye un archivo `.env.example`).
-
-### 1. Clonar el repositorio
-
-```bash
-git clone https://github.com/miguelproxx24/portfolio.git
-cd portfolio
-```
-
-### 2. Abrir en el navegador
-
-Puedes abrir `index.html` directamente, o levantar un servidor HTTP local (recomendado para probar rutas con parámetros `?p=slug` y descargas):
-
-**Con Python 3:**
-
-```bash
-python -m http.server 5173
-```
-
-**Con Node.js (sin instalación previa):**
-
-```bash
-npx serve -l 5173 .
-```
-
-Luego visita `http://localhost:5173`.
-
----
-
-## Personalización
-
-Si deseas reutilizar la estructura o actualizar contenido:
-
-1. **Datos y proyectos:** Edita `js/data.js` (objetos `SITE` y `PROJECTS`). Cada proyecto define `slug`, `title`, `subtitle`, `year`, `status` (`"implemented"` | `"in-progress"`), `ratio`, `cover`, `coverAlt`, `tags`, `summary`, `facts` y `sections`.
-2. **Textos fijos de portada y perfil:** Actualiza `index.html` y `about.html`.
-3. **Imágenes y CV:** Reemplaza los archivos dentro de `assets/` (recomendado: imágenes de ~1600 px de ancho en JPG o WebP).
-4. **Estilos:** Los tokens de color, tipografía y radios se concentran en el bloque `:root` de `css/styles.css`.
-
----
-
-## Seguridad
-
-Antes de publicar este repositorio se realizó una auditoría manual y automatizada del código, los archivos multimedia y la configuración:
-
-- No contiene contraseñas, tokens, claves API privadas, certificados ni archivos `.env`.
-- Las imágenes fueron verificadas y no contienen metadatos EXIF ni coordenadas GPS.
-- No se han configurado workflows ni credenciales de despliegue en GitHub; la producción se administra en un servidor externo independiente.
-
----
-
-## Sitio web oficial y contacto
-
-- **Sitio web oficial:** [https://www.miguelromero.site/](https://www.miguelromero.site/)
-- **Correo electrónico:** [miguelromcor60@gmail.com](mailto:miguelromcor60@gmail.com)
-- **WhatsApp:** [+593 96 298 6631](https://wa.me/593962986631)
-- **LinkedIn:** [linkedin.com/in/miguel-romero-2006ec](https://www.linkedin.com/in/miguel-romero-2006ec/)
-- **GitHub:** [github.com/miguelproxx24](https://github.com/miguelproxx24)
-- **Instagram:** [@miguel.dev_2006](https://www.instagram.com/miguel.dev_2006/)
-- **Ubicación:** Latacunga, Cotopaxi, Ecuador
-
----
-
-<div align="center">
-
-**Autor:** Miguel Ángel Romero Córdova  
-*© 2026 Miguel Romero · Latacunga, Ecuador*
-
-</div>
+Antes de publicar, confirmar en una vista previa autorizada que la regla de rutas limpias resuelve /about y las cuatro fichas, que se conserva el parámetro p, que responde 404.html en rutas inexistentes y que se aplican las cabeceras de _headers. Revisar posibles inyecciones de scripts de Cloudflare, como la ofuscación de correo, frente a la política de contenido. Durante esta entrega no se cambiaron DNS, repositorio ni despliegue.

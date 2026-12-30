@@ -4,8 +4,11 @@
   "compatibility_date": "2026-12-30",
   "workers_dev": true,
   "preview_urls": true,
+  "build": {
+    "command": "node build.mjs"
+  },
   "assets": {
-    "directory": ".",
+    "directory": "./site",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },

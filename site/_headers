@@ -1,0 +1,26 @@
+# Evitar indexación duplicada en subdominios temporales workers.dev
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version.:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+/assets/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/css/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
