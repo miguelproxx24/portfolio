@@ -204,6 +204,31 @@
     const description = $('meta[name="description"]');
     if (description) description.setAttribute("content", project.summary || "");
 
+    const canonicalUrl = `https://www.miguelromero.site/proyecto?p=${encodeURIComponent(project.slug)}`;
+    let canonicalLink = $('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement("link");
+      canonicalLink.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute("href", canonicalUrl);
+
+    const ogTitle = $('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", `${project.title} — ${SITE.name}`);
+    const ogUrl = $('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.setAttribute("content", canonicalUrl);
+    } else {
+      const metaUrl = document.createElement("meta");
+      metaUrl.setAttribute("property", "og:url");
+      metaUrl.setAttribute("content", canonicalUrl);
+      document.head.appendChild(metaUrl);
+    }
+    if (project.cover) {
+      const ogImage = $('meta[property="og:image"]');
+      if (ogImage) ogImage.setAttribute("content", `https://www.miguelromero.site/${project.cover}`);
+    }
+
     const tags = (project.tags || []).join(" · ");
     const facts = [
       { label: "Año", value: project.year },

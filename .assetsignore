@@ -1,0 +1,19 @@
+# Archivos internos que NO deben publicarse como activos estáticos
+.git
+.git/**
+.github
+.github/**
+.project
+.project/**
+docs
+docs/**
+node_modules
+node_modules/**
+README.md
+.editorconfig
+.gitattributes
+.gitignore
+.assetsignore
+wrangler.jsonc
+wrangler.json
+wrangler.toml
